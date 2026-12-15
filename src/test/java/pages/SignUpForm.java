@@ -1,5 +1,6 @@
 package pages;
 
+import aquality.selenium.browser.AqualityServices;
 import aquality.selenium.elements.interfaces.IButton;
 import aquality.selenium.elements.interfaces.ICheckBox;
 import aquality.selenium.elements.interfaces.ILabel;
@@ -8,6 +9,10 @@ import aquality.selenium.forms.Form;
 import constants.Domains;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class SignUpForm extends Form {
     private static final By PASSWORD_FIELD_LOC = By.cssSelector("input[placeholder='Choose Password']");
@@ -45,6 +50,17 @@ public class SignUpForm extends Form {
     @Step("Select email extension: {domain}")
     public void selectDomain(Domains domain) {
         domainDropdown.click();
+        By optionLocator = By.xpath(
+                DOMAIN_ITEM_LOC_TEMPLATE.formatted(domain.getDomain())
+        );
+
+        WebDriverWait wait = new WebDriverWait(
+                AqualityServices.getBrowser().getDriver(),
+                Duration.ofSeconds(10)
+        );
+
+        wait.until(ExpectedConditions.elementToBeClickable(optionLocator));
+
         getDomainDropdownItem(domain).click();
     }
 
