@@ -1,0 +1,1 @@
+{"uuid":"30d8463e-5933-44b1-bb78-55a29018cd68","name":"tests.BaseTest.teardown","children":["b7470e38-60a4-42a6-8d40-531bba7a2cf7"],"description":"","befores":[],"afters":[{"name":"teardown","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1797281048713,"stop":1797281048944}],"start":1797281048713,"stop":1797281048944}
