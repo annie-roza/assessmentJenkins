@@ -15,7 +15,7 @@ public abstract class BaseTest {
         AqualityServices.getBrowser().goTo(EnvConfigReader.getEnvData().getHost());
     }
 
-    @AfterMethod
+    @AfterMethod(alwaysRun = true)
     public void teardown() {
         if (AqualityServices.isBrowserStarted()) {
             AqualityServices.getBrowser().quit();

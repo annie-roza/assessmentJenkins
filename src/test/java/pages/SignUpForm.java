@@ -49,6 +49,7 @@ public class SignUpForm extends Form {
 
     @Step("Select email extension: {domain}")
     public void selectDomain(Domains domain) {
+        domainDropdown.state().waitForDisplayed();
         domainDropdown.click();
         By optionLocator = By.xpath(
                 DOMAIN_ITEM_LOC_TEMPLATE.formatted(domain.getDomain())
